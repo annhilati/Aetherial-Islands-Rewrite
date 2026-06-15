@@ -1,0 +1,7 @@
+data_pack:
+  load:
+    - Aetherial_Islands
+pipeline:
+  - terrain
+
+output: out
