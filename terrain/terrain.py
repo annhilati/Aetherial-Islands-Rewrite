@@ -41,6 +41,8 @@ terrain_pre_caves = cache_once(spline(
     ]
 ))
 
+terrain_no_caves = squeeze(interpolated((y_clamped_gradient(from_value=-0.5, from_y=-64, to_value=0.0, to_y=-60) + (y_clamped_gradient(from_value=0.0, from_y=316, to_value=-0.5, to_y=320) + terrain_pre_caves))))
+
 terrain_with_caves = (
     terrain_custom_caves
     + min(

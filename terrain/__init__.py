@@ -1,7 +1,15 @@
 import beet
 
-from .noise_router import FINAL_DESTINY
+from .noise_router import FINAL_DESTINY, RIDGES, EROSION, TEMPERATURE, VEGETATION, CONTINENTS_3D, DEPTH
+
+
 
 def beet_default(ctx: beet.Context):
     
     FINAL_DESTINY.inject(ctx.data, "aetherial_islands:terrain/final")
+    TEMPERATURE  .inject(ctx.data, "aetherial_islands:temperature")
+    VEGETATION   .inject(ctx.data, "aetherial_islands:vegetation")
+    CONTINENTS_3D.inject(ctx.data, "aetherial_islands:continents/3d")
+    EROSION      .inject(ctx.data, "aetherial_islands:erosion")
+    DEPTH        .inject(ctx.data, "aetherial_islands:depth")
+    RIDGES       .inject(ctx.data, "aetherial_islands:ridges/final")

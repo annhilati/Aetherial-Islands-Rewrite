@@ -1,7 +1,10 @@
 from rhombus import *
 from rhombus.macros.conditional import when
+from rhombus.macros.math import max, min
+
 
 from .continents import continents_noise
+from .island_layers import layer_depth_bottom_generator, layer_depth_top_generator
 
 y = coords.y()
 
@@ -26,4 +29,44 @@ islands_oceanic_FINAL = (
     .otherwise(-0.01)
 )
 
-islands_final = Density.partitioned(cache_once(range_choice(input=y, max_exclusive=0.0, min_inclusive=-64.0, when_in_range=max("aetherial_islands:islands/layer1/depth_bottom", "aetherial_islands:islands/layer2/depth_bottom"), when_out_of_range=range_choice(input=y, max_exclusive=48.0, min_inclusive=0.0, when_in_range=max("aetherial_islands:islands/layer1/depth_top", max("aetherial_islands:islands/layer2/depth_bottom", "aetherial_islands:islands/layer3/depth_bottom")), when_out_of_range=range_choice(input=y, max_exclusive=96.0, min_inclusive=48.0, when_in_range=max("aetherial_islands:islands/layer1/depth_top", max("aetherial_islands:islands/layer2/depth_top", max("aetherial_islands:islands/layer3/depth_bottom", "aetherial_islands:islands/layer4/depth_bottom"))), when_out_of_range=range_choice(input=y, max_exclusive=144.0, min_inclusive=96.0, when_in_range=max("aetherial_islands:islands/layer2/depth_top", max("aetherial_islands:islands/layer3/depth_top", max("aetherial_islands:islands/layer4/depth_bottom", "aetherial_islands:islands/layer5/depth_bottom"))), when_out_of_range=range_choice(input=y, max_exclusive=192.0, min_inclusive=144.0, when_in_range=max("aetherial_islands:islands/layer3/depth_top", max("aetherial_islands:islands/layer4/depth_top", "aetherial_islands:islands/layer5/depth_bottom")), when_out_of_range=range_choice(input=y, max_exclusive=256.0, min_inclusive=192.0, when_in_range=max("aetherial_islands:islands/layer4/depth_top", "aetherial_islands:islands/layer5/depth_top"), when_out_of_range=-0.1))))))))
+islands_FINAL = cache_once(
+    when(y).between(-64.0, -1.0).then(
+        max(
+            layer_depth_bottom_generator(1),
+            layer_depth_bottom_generator(2)
+        )
+    ).elsewhen(y).between(0.0, 47.0).then(
+        max(
+            layer_depth_top_generator(1),
+            layer_depth_bottom_generator(2),
+            layer_depth_bottom_generator(3)
+        )
+    ).elsewhen(y).between(48.0, 95.0).then(
+        max(
+            layer_depth_top_generator(1),
+            layer_depth_top_generator(2),
+            layer_depth_bottom_generator(3),
+            layer_depth_bottom_generator(4)
+        )
+    ).elsewhen(y).between(96.0, 143.0).then(
+        max(
+            layer_depth_top_generator(2),
+            layer_depth_top_generator(3),
+            layer_depth_bottom_generator(4),
+            layer_depth_bottom_generator(5)
+        )
+    ).elsewhen(y).between(144.0, 191.0).then(
+        max(
+            layer_depth_top_generator(3),
+            layer_depth_top_generator(4),
+            layer_depth_bottom_generator(5)
+        )
+    ).elsewhen(y).between(192.0, 255.0).then(
+        max(
+            layer_depth_top_generator(4),
+            layer_depth_top_generator(5)
+        )
+    ).otherwise(
+        -0.1
+    )
+)
