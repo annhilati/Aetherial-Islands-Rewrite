@@ -4,7 +4,7 @@ from rhombus.macros.math import max, min
 
 
 from .continents import continents_noise
-from .island_layers import layer_depth_bottom_generator, layer_depth_top_generator
+from .island_layers import layer_depth_bottom, layer_depth_top
 
 y = coords.y()
 
@@ -32,39 +32,39 @@ islands_oceanic_FINAL = (
 islands_FINAL = cache_once(
     when(y).between(-64.0, -1.0).then(
         max(
-            layer_depth_bottom_generator(1),
-            layer_depth_bottom_generator(2)
+            layer_depth_bottom(1),
+            layer_depth_bottom(2)
         )
     ).elsewhen(y).between(0.0, 47.0).then(
         max(
-            layer_depth_top_generator(1),
-            layer_depth_bottom_generator(2),
-            layer_depth_bottom_generator(3)
+            layer_depth_top(1),
+            layer_depth_bottom(2),
+            layer_depth_bottom(3)
         )
     ).elsewhen(y).between(48.0, 95.0).then(
         max(
-            layer_depth_top_generator(1),
-            layer_depth_top_generator(2),
-            layer_depth_bottom_generator(3),
-            layer_depth_bottom_generator(4)
+            layer_depth_top(1),
+            layer_depth_top(2),
+            layer_depth_bottom(3),
+            layer_depth_bottom(4)
         )
     ).elsewhen(y).between(96.0, 143.0).then(
         max(
-            layer_depth_top_generator(2),
-            layer_depth_top_generator(3),
-            layer_depth_bottom_generator(4),
-            layer_depth_bottom_generator(5)
+            layer_depth_top(2),
+            layer_depth_top(3),
+            layer_depth_bottom(4),
+            layer_depth_bottom(5)
         )
     ).elsewhen(y).between(144.0, 191.0).then(
         max(
-            layer_depth_top_generator(3),
-            layer_depth_top_generator(4),
-            layer_depth_bottom_generator(5)
+            layer_depth_top(3),
+            layer_depth_top(4),
+            layer_depth_bottom(5)
         )
     ).elsewhen(y).between(192.0, 255.0).then(
         max(
-            layer_depth_top_generator(4),
-            layer_depth_top_generator(5)
+            layer_depth_top(4),
+            layer_depth_top(5)
         )
     ).otherwise(
         -0.1

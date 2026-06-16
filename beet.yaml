@@ -1,7 +1,8 @@
 data_pack:
+  name: Aetherial_Islands
   load:
     - Aetherial_Islands
 pipeline:
-  - terrain
+  - build
 
-output: out
+output: build

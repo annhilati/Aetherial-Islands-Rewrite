@@ -2,7 +2,7 @@ from rhombus import *
 from rhombus.macros.conditional import when
 
 from .continents import continents_noise
-from .island_layers import layer_noise_generator
+from .island_layers import layer_noise
 
 ridges_noise = flat_cache(noise(noise=Noise(-8, [1, 2, 1, 0, 0, 0]), xz_scale=1.0, y_scale=0.0))
 
@@ -11,7 +11,7 @@ ridges_levels = spline(
     points=[
         (-8, 0.0, 0),
         (-8, spline(
-            coordinate=layer_noise_generator(1),
+            coordinate=layer_noise(1),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -19,7 +19,7 @@ ridges_levels = spline(
             ]
             ), 0),
         (8, spline(
-            coordinate=layer_noise_generator(1),
+            coordinate=layer_noise(1),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -29,7 +29,7 @@ ridges_levels = spline(
         (8, 0.0, 0),
         (40, 0.0, 0),
         (40, spline(
-            coordinate=layer_noise_generator(2),
+            coordinate=layer_noise(2),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -37,7 +37,7 @@ ridges_levels = spline(
             ]
             ), 0),
         (56, spline(
-            coordinate=layer_noise_generator(2),
+            coordinate=layer_noise(2),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -47,7 +47,7 @@ ridges_levels = spline(
         (56, 0.0, 0),
         (88, 0.0, 0),
         (88, spline(
-            coordinate=layer_noise_generator(3),
+            coordinate=layer_noise(3),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -55,7 +55,7 @@ ridges_levels = spline(
             ]
             ), 0),
         (104, spline(
-            coordinate=layer_noise_generator(3),
+            coordinate=layer_noise(3),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -65,7 +65,7 @@ ridges_levels = spline(
         (104, 0.0, 0),
         (136, 0.0, 0),
         (136, spline(
-            coordinate=layer_noise_generator(4),
+            coordinate=layer_noise(4),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -73,7 +73,7 @@ ridges_levels = spline(
             ]
             ), 0),
         (152, spline(
-            coordinate=layer_noise_generator(4),
+            coordinate=layer_noise(4),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -83,7 +83,7 @@ ridges_levels = spline(
         (152, 0.0, 0),
         (184, 0.0, 0),
         (184, spline(
-            coordinate=layer_noise_generator(5),
+            coordinate=layer_noise(5),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),
@@ -91,7 +91,7 @@ ridges_levels = spline(
             ]
             ), 0),
         (200, spline(
-            coordinate=layer_noise_generator(5),
+            coordinate=layer_noise(5),
             points=[
                 (0, 0.0, 0),
                 (0.125, 0.0, 0),

@@ -1,6 +1,6 @@
 import beet
 
-from .noise_router import FINAL_DESTINY, RIDGES, EROSION, TEMPERATURE, VEGETATION, CONTINENTS_3D, DEPTH
+from terrain.noise_router import FINAL_DESTINY, RIDGES, EROSION, TEMPERATURE, VEGETATION, CONTINENTS_3D, DEPTH
 
 
 
@@ -13,3 +13,5 @@ def beet_default(ctx: beet.Context):
     EROSION      .inject(ctx.data, "aetherial_islands:erosion")
     DEPTH        .inject(ctx.data, "aetherial_islands:depth")
     RIDGES       .inject(ctx.data, "aetherial_islands:ridges/final")
+
+    ctx.output_directory

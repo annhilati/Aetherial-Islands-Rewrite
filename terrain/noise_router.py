@@ -6,7 +6,7 @@ from .continents import continents_oceanic_terrain_limiter, continents_noise, co
 from .islands import islands_oceanic_FINAL
 from .ridges import ridges_FINAL, ridges_levels, ridges_no_rivers, ridges_noise
 from .terrain import terrain_with_caves, terrain_no_caves
-from .island_layers import layer_offset_bottom_generator, layer_offset_top_generator
+from .island_layers import layer_offset_bottom, layer_offset_top
 
 
 y = coords.y()
@@ -42,9 +42,9 @@ RIDGES = cache_once(
     )
 )
 
-EROSION =     flat_cache(noise(Noise.refer("minecraft:erosion"),     xz_scale=0.25, y_scale=0.0))
+EROSION     = flat_cache(noise(Noise.refer("minecraft:erosion"),     xz_scale=0.25, y_scale=0.0))
 TEMPERATURE = flat_cache(noise(Noise.refer("minecraft:temperature"), xz_scale=0.25, y_scale=0.0))
-VEGETATION =    flat_cache(noise(Noise.refer("minecraft:vegetation"),  xz_scale=0.25, y_scale=0.0))
+VEGETATION  = flat_cache(noise(Noise.refer("minecraft:vegetation"),  xz_scale=0.25, y_scale=0.0))
 
 CONTINENTS_3D = cache_once(
     when(y).between(-64.0, 79.0)
@@ -59,20 +59,20 @@ DEPTH = cache_once(
         when(
             when(y).between(-80.0, -17.0).then(
                 max(
-                    (y_clamped_gradient(from_value=-1.0, from_y=-80, to_value=0.0, to_y=-16) + layer_offset_bottom_generator(1)),
-                    (y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32) + layer_offset_bottom_generator(2))
+                    y_clamped_gradient(from_value=-1.0, from_y=-80, to_value=0.0, to_y=-16) + layer_offset_bottom(1),
+                    y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32) + layer_offset_bottom(2)
                 )
             ).elsewhen(y).between(-16.0, 31.0).then(
                 max(
-                    (y_clamped_gradient(from_value=0.0, from_y=-17, to_value=-1.0, to_y=48) + layer_offset_top_generator(1)),
-                    (y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32) + layer_offset_bottom_generator(2)),
-                    (y_clamped_gradient(from_value=-1.0, from_y=16, to_value=0.0, to_y=80) + layer_offset_bottom_generator(3))
+                    y_clamped_gradient(from_value=0.0, from_y=-17, to_value=-1.0, to_y=48) + layer_offset_top(1),
+                    y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32) + layer_offset_bottom(2),
+                    y_clamped_gradient(from_value=-1.0, from_y=16, to_value=0.0, to_y=80) + layer_offset_bottom(3)
                 )
             ).elsewhen(y).between(32.0, 71.0).then(
                 max(
-                    (y_clamped_gradient(from_value=0.0, from_y=-17, to_value=-1.0, to_y=48) + layer_offset_top_generator(1)),
-                    (y_clamped_gradient(from_value=0.0, from_y=31, to_value=-1.0, to_y=96) + layer_offset_top_generator(2)),
-                    (y_clamped_gradient(from_value=-1.0, from_y=16, to_value=0.0, to_y=80) + layer_offset_bottom_generator(3))
+                    y_clamped_gradient(from_value=0.0, from_y=-17, to_value=-1.0, to_y=48) + layer_offset_top(1),
+                    y_clamped_gradient(from_value=0.0, from_y=31, to_value=-1.0, to_y=96) + layer_offset_top(2),
+                    y_clamped_gradient(from_value=-1.0, from_y=16, to_value=0.0, to_y=80) + layer_offset_bottom(3)
                 )
             ).otherwise(
                 -1.0

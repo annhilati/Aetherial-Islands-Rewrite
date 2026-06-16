@@ -2,32 +2,32 @@ from rhombus import *
 
 islands_noise = Noise(-8, [1, 1, 2, 0, -2, 1, 0])
 
-def layer_noise_generator(layer: int):
+def layer_noise(layer: int):
     
     magic = 4000 * ((-1)**layer) * (layer // 2)
     return cache_once(flat_cache((-0.425 + shifted_noise(noise=islands_noise, shift_x=magic, shift_y=magic, shift_z=magic, xz_scale=0.85, y_scale=0.0))))
 
-def layer_depth_bottom_generator(layer: int):
+def layer_depth_bottom(layer: int):
     
-    return y_clamped_gradient(from_y=-64 + (layer - 1) * 64, to_y=0 + (layer - 1) * 64, from_value=-1.0, to_value=0.0) + layer_offset_bottom_generator(layer)
+    return y_clamped_gradient(from_y=-64 + (layer - 1) * 64, to_y=0 + (layer - 1) * 64, from_value=-1.0, to_value=0.0) + layer_offset_bottom(layer)
 
-def layer_offset_bottom_generator(layer: int):
+def layer_offset_bottom(layer: int):
     
     return flat_cache(cache_2d(spline(
-        coordinate=layer_noise_generator(layer),
+        coordinate=layer_noise(layer),
         points=[
             (0, 0.0, 3.757),
             (0.7, 0.9875, 0)
         ]
     )))
     
-def layer_depth_top_generator(layer: int):
+def layer_depth_top(layer: int):
     
-    return y_clamped_gradient(from_y=-1 + (layer - 1) * 48, to_y=64 + (layer - 1) * 48, from_value=-1.0, to_value=0.0) + layer_offset_top_generator(layer)
+    return y_clamped_gradient(from_y=-1 + (layer - 1) * 48, to_y=64 + (layer - 1) * 48, from_value=-1.0, to_value=0.0) + layer_offset_top(layer)
 
-def layer_offset_top_generator(layer: int):
+def layer_offset_top(layer: int):
     
-    inner_noise = layer_noise_generator(layer)
+    inner_noise = layer_noise(layer)
     
     if layer == 1:
         points = [

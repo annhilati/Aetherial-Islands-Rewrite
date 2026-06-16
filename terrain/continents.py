@@ -2,7 +2,7 @@ from rhombus import *
 from rhombus.macros.conditional import when
 from rhombus.macros.math import max, min
 
-from .island_layers import layer_noise_generator
+from .island_layers import layer_noise
 
 continents_noise = cache_once(flat_cache(noise(noise=Noise(-9, [1.975, 0, 0.25]), xz_scale=1.0, y_scale=0.0)))
 
@@ -36,7 +36,7 @@ continents_no_mushroom = cache_once(flat_cache(cache_2d(
 )))
 
 continents_mushroom_islands_allowed = (
-    when(max(layer_noise_generator(3), layer_noise_generator(4), layer_noise_generator(5))).between(-0.05, 1024.0)
+    when(max(layer_noise(3), layer_noise(4), layer_noise(5))).between(-0.05, 1024.0)
     .then(continents_base)
     .otherwise(continents_no_mushroom))
 
