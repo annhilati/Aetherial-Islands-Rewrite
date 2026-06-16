@@ -12,10 +12,10 @@ from .island_layers import layer_offset_bottom, layer_offset_top
 y = coords.y()
 
 FINAL_DESTINY = (
-    when(continents_oceanic_terrain_limiter).aboveunder(-1.05, -0.195).then(
+    when(continents_oceanic_terrain_limiter).atleast_but_less(-1.05, -0.195).then(
         interpolated(islands_oceanic_FINAL)
         
-    ).elsewhen(interpolated(ridges_FINAL)).aboveunder(-0.15, 0.15).then(
+    ).elsewhen(interpolated(ridges_FINAL)).atleast_but_less(-0.15, 0.15).then(
         terrain_no_caves
         
     ).otherwise(
@@ -53,22 +53,22 @@ CONTINENTS_3D = cache_once(
 )
 
 DEPTH = cache_once(
-    when(continents_noise).aboveunder(-10.0, -0.75).then(
+    when(continents_noise).atleast_but_less(-10.0, -0.75).then(
         0.0
     ).otherwise(
         when(
-            when(y).aboveunder(-80.0, -16.0).then(
+            when(y).atleast_but_less(-80.0, -16.0).then(
                 max(
                     layer_offset_bottom(1) + y_clamped_gradient(from_value=-1.0, from_y=-80, to_value=0.0, to_y=-16),
                     layer_offset_bottom(2) + y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32)
                 )
-            ).elsewhen(y).aboveunder(-16.0, 32.0).then(
+            ).elsewhen(y).atleast_but_less(-16.0, 32.0).then(
                 max(
                     y_clamped_gradient(from_value=0.0, from_y=-17, to_value=-1.0, to_y=48) + layer_offset_top(1),
                     y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32) + layer_offset_bottom(2),
                     y_clamped_gradient(from_value=-1.0, from_y=16, to_value=0.0, to_y=80) + layer_offset_bottom(3)
                 )
-            ).elsewhen(y).aboveunder(32.0, 72.0).then(
+            ).elsewhen(y).atleast_but_less(32.0, 72.0).then(
                 max(
                     y_clamped_gradient(from_value=0.0, from_y=-17, to_value=-1.0, to_y=48) + layer_offset_top(1),
                     y_clamped_gradient(from_value=0.0, from_y=31, to_value=-1.0, to_y=96) + layer_offset_top(2),
@@ -77,7 +77,7 @@ DEPTH = cache_once(
             ).otherwise(
                 -1.0
             )
-        ).aboveunder(0.0, 1024.0).then(
+        ).atleast_but_less(0.0, 1024.0).then(
             y_clamped_gradient(from_value=1.5, from_y=-64, to_value=0.2, to_y=72)
         ).otherwise(
             0.0

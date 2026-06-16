@@ -44,8 +44,8 @@ ridges_no_rivers = flat_cache(cache_2d(
 ))
 
 ridges_FINAL = cache_once(
-    when(continents_noise).aboveunder(-0.565, 10.0).then(
-        when(ridges_levels).aboveunder(0.0, 1.0).then(
+    when(continents_noise).atleast_but_less(-0.565, 10.0).then(
+        when(ridges_levels).atleast_but_less(0.0, 1.0).then(
             ridges_no_rivers
         ).otherwise(
             ridges_noise
