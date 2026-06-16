@@ -36,12 +36,12 @@ continents_no_mushroom = cache_once(flat_cache(cache_2d(
 )))
 
 continents_mushroom_islands_allowed = (
-    when(max(layer_noise(3), layer_noise(4), layer_noise(5))).between(-0.05, 1024.0)
-    .then(continents_base)
+    when(max(layer_noise(3), layer_noise(4), layer_noise(5))).aboveunder(-0.05, 1024.0)
+        .then(continents_base)
     .otherwise(continents_no_mushroom))
 
 continents_oceanic_terrain_limiter = cache_once(
-    when(coords.y()).between(-64, 79)
+    when(coords.y()).aboveunder(-64, 80)
         .then(continents_no_mushroom)
     .otherwise(continents_base)
 )

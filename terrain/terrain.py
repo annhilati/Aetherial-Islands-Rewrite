@@ -6,11 +6,11 @@ from .islands import islands_FINAL
 from .continents import continents_base
 
 terrain_custom_caves = min(interpolated(spline(
-    coordinate=noise(noise=Noise.refer("minecraft:gravel"), xz_scale=1.0, y_scale=1.0),
+    coordinate=noise(noise=Noise.refer("minecraft:gravel")),
     points=[
-        (-0.05, 0.1, 0),
-        (0, -1.5, 0),
-        (0.05, 0.1, 0)
+        (-0.05,  0.1, 0),
+        ( 0.0,  -1.5, 0),
+        ( 0.05,  0.1, 0)
     ]
 )), 0.0)
 
@@ -41,11 +41,14 @@ terrain_pre_caves = cache_once(spline(
     ]
 ))
 
-terrain_no_caves = squeeze(interpolated((y_clamped_gradient(from_value=-0.5, from_y=-64, to_value=0.0, to_y=-60) + (y_clamped_gradient(from_value=0.0, from_y=316, to_value=-0.5, to_y=320) + terrain_pre_caves))))
+terrain_no_caves = squeeze(interpolated(
+    y_clamped_gradient(from_value=-0.5, from_y=-64, to_value=0.0, to_y=-60)
+    + y_clamped_gradient(from_value=0.0, from_y=316, to_value=-0.5, to_y=320)
+    + terrain_pre_caves
+))
 
-terrain_with_caves = (
-    terrain_custom_caves
-    + min(
+terrain_with_caves = terrain_custom_caves + (
+    min(
         squeeze(
             interpolated(
                 (
@@ -54,8 +57,8 @@ terrain_with_caves = (
                         y_clamped_gradient(from_value=0.0, from_y=316, to_value=-0.5, to_y=320)
                         + range_choice(
                             input=terrain_pre_caves,
-                            max_exclusive=1.5625,
                             min_inclusive=-1000000.0,
+                            max_exclusive=1.5625,
                             when_in_range=min(
                                 terrain_pre_caves,
                                 (5.0 * ref("minecraft:overworld/caves/entrances"))
@@ -63,8 +66,8 @@ terrain_with_caves = (
                             when_out_of_range=min(
                                 (
                                     4.0 * (noise(noise=Noise.refer("minecraft:cave_layer"), xz_scale=1.0, y_scale=8.0))**2
-                                     + clamp(input=(0.27 + noise(noise=Noise.refer("minecraft:cave_cheese"), xz_scale=1.0, y_scale=2/3)), max=1.0, min=-1.0)
-                                     + clamp(input=(1.5 + (-0.64 * terrain_pre_caves)), max=0.5, min=0.0)
+                                     + clamp((0.27 + noise(noise=Noise.refer("minecraft:cave_cheese"), xz_scale=1.0, y_scale=2/3)), max=1.0, min=-1.0)
+                                     + clamp((1.5 + (-0.64 * terrain_pre_caves)), max=0.5, min=0.0)
                                 ),
                                 ref("minecraft:overworld/caves/entrances"),
                                 ref("minecraft:overworld/caves/spaghetti_2d") + ref("minecraft:overworld/caves/spaghetti_roughness_function")

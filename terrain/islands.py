@@ -11,57 +11,57 @@ y = coords.y()
 oceanic_offset = spline(
     coordinate=continents_noise,
     points=[
-        (-1.8, 0.9875, 0),
-        (-1.1, 0.75, 0),
-        (-1.0, 0.65, 0),
-        (-0.95, 0.525, 0),
-        (-0.9, 0.4, 0),
-        (-0.85, 0.35, 0),
-        (-0.825, 0.25, 0),
-        (-0.79, 0.15, 0),
-        (-0.775, -0.1, 0)
+        (-1.8,    0.9875, 0),
+        (-1.1,    0.75,   0),
+        (-1.0,    0.65,   0),
+        (-0.95,   0.525,  0),
+        (-0.9,    0.4,    0),
+        (-0.85,   0.35,   0),
+        (-0.825,  0.25,   0),
+        (-0.79,   0.15,   0),
+        (-0.775, -0.1,    0)
     ]
 )
 
 islands_oceanic_FINAL = (
-    when(coords.y()).between(0.0, 64.0).then(
-        y_clamped_gradient(from_value=-1.0, from_y=0, to_value=0.0, to_y=64) + oceanic_offset)
+    when(coords.y()).aboveunder(0.0, 64.0).then(
+        y_clamped_gradient(from_y=0, to_y=64, from_value=-1.0, to_value=0.0) + oceanic_offset)
     .otherwise(-0.01)
 )
 
 islands_FINAL = cache_once(
-    when(y).between(-64.0, -1.0).then(
+    when(y).aboveunder(-64.0, 0.0).then(
         max(
             layer_depth_bottom(1),
             layer_depth_bottom(2)
         )
-    ).elsewhen(y).between(0.0, 47.0).then(
+    ).elsewhen(y).aboveunder(0.0, 48.0).then(
         max(
             layer_depth_top(1),
             layer_depth_bottom(2),
             layer_depth_bottom(3)
         )
-    ).elsewhen(y).between(48.0, 95.0).then(
+    ).elsewhen(y).aboveunder(48.0, 96.0).then(
         max(
             layer_depth_top(1),
             layer_depth_top(2),
             layer_depth_bottom(3),
             layer_depth_bottom(4)
         )
-    ).elsewhen(y).between(96.0, 143.0).then(
+    ).elsewhen(y).aboveunder(96.0, 144.0).then(
         max(
             layer_depth_top(2),
             layer_depth_top(3),
             layer_depth_bottom(4),
             layer_depth_bottom(5)
         )
-    ).elsewhen(y).between(144.0, 191.0).then(
+    ).elsewhen(y).aboveunder(144.0, 192.0).then(
         max(
             layer_depth_top(3),
             layer_depth_top(4),
             layer_depth_bottom(5)
         )
-    ).elsewhen(y).between(192.0, 255.0).then(
+    ).elsewhen(y).aboveunder(192.0, 256.0).then(
         max(
             layer_depth_top(4),
             layer_depth_top(5)

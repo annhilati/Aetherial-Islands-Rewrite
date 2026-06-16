@@ -9,7 +9,7 @@ def layer_noise(layer: int):
 
 def layer_depth_bottom(layer: int):
     
-    return y_clamped_gradient(from_y=-64 + (layer - 1) * 64, to_y=0 + (layer - 1) * 64, from_value=-1.0, to_value=0.0) + layer_offset_bottom(layer)
+    return layer_offset_bottom(layer) + y_clamped_gradient(from_y=-64 + (layer - 1) * 48, to_y=0 + (layer - 1) * 48, from_value=-1.0, to_value=0.0)
 
 def layer_offset_bottom(layer: int):
     
@@ -23,7 +23,7 @@ def layer_offset_bottom(layer: int):
     
 def layer_depth_top(layer: int):
     
-    return y_clamped_gradient(from_y=-1 + (layer - 1) * 48, to_y=64 + (layer - 1) * 48, from_value=-1.0, to_value=0.0) + layer_offset_top(layer)
+    return layer_offset_top(layer) + y_clamped_gradient(from_y=-1 + (layer - 1) * 48, to_y=64 + (layer - 1) * 48, from_value=0.0, to_value=-1.0)
 
 def layer_offset_top(layer: int):
     
@@ -80,7 +80,7 @@ def layer_offset_top(layer: int):
             ( 0.35, spline(coordinate=inner_noise, points=[(0, 0, 0), (0.18, 0.288, 1.407), (0.7, 0.12, 0)]), 0)
         ]
     else:
-        points = [(-0.35, 0.0, 0), (0.35, 0.0, 0)]
+        raise ValueError
 
     return flat_cache(cache_2d(spline(
         coordinate=interpolated("aetherial_islands:ridges/noise"),
