@@ -24,7 +24,7 @@ oceanic_offset = spline(
 )
 
 islands_oceanic_FINAL = (
-    when(coords.y()).atleast_but_less(0.0, 64.0).then(
+    when(y).atleast_but_less(0.0, 64.0).then(
         y_clamped_gradient(from_y=0, to_y=64, from_value=-1.0, to_value=0.0) + oceanic_offset)
     .otherwise(-0.01)
 )

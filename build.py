@@ -1,7 +1,6 @@
 import beet
 
 from terrain.noise_router import FINAL_DESTINY, RIDGES, EROSION, TEMPERATURE, VEGETATION, CONTINENTS_3D, DEPTH
-from terrain.ridges import ridges_noise
 
 def beet_default(ctx: beet.Context):
     
