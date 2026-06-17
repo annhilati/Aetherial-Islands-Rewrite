@@ -30,8 +30,8 @@ FINAL_DESTINY = (
 ))
 
 RIDGES = cache_once(
-    when(continents_noise).between(-0.565, 10).then(
-        when(ridges_levels).between(0, 1).then(
+    when(continents_noise).atleast_but_less(-0.565, 10).then(
+        when(ridges_levels).atleast_but_less(0, 1).then(
             ridges_no_rivers
             
         ).otherwise(

@@ -81,9 +81,12 @@ def layer_offset_top(layer: int):
         ]
     else:
         raise ValueError
-
+    
+    from .ridges import ridges_noise
+    
+    
     return flat_cache(cache_2d(spline(
-        coordinate=interpolated("aetherial_islands:ridges/noise"),
+        coordinate=interpolated(ridges_noise),
         points=points
     )))
     
