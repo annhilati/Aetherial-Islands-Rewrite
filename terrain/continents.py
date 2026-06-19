@@ -4,7 +4,7 @@ from rhombus.macros.math import max, min
 
 from .island_layers import layer_noise
 
-continents_noise = cache_once(flat_cache(noise(noise=Noise(-9, [1.975, 0, 0.25]), xz_scale=1.0, y_scale=0.0)))
+continents_noise = cache_once(flat_cache(noise(noise=Noise.refer("aetherial_islands:continentalness"), xz_scale=1.0, y_scale=0.0)))
 
 continents_base = cache_once(flat_cache(cache_2d(
     spline(

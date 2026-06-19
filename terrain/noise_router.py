@@ -47,7 +47,7 @@ TEMPERATURE = flat_cache(noise(Noise.refer("minecraft:temperature"), xz_scale=0.
 VEGETATION  = flat_cache(noise(Noise.refer("minecraft:vegetation"),  xz_scale=0.25, y_scale=0.0))
 
 CONTINENTS_3D = cache_once(
-    when(y).less(80.0)
+    when(y).atleast_but_less(-64.0, 80.0)
         .then(continents_no_mushroom)
     .otherwise(continents_mushroom_islands_allowed)
 )
@@ -59,8 +59,8 @@ DEPTH = cache_once(
         when(
             when(y).atleast_but_less(-80.0, -16.0).then(
                 max(
-                    layer_offset_bottom(1) + y_clamped_gradient(from_value=-1.0, from_y=-80, to_value=0.0, to_y=-16),
-                    layer_offset_bottom(2) + y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32)
+                    y_clamped_gradient(from_value=-1.0, from_y=-80, to_value=0.0, to_y=-16) + layer_offset_bottom(1),
+                    y_clamped_gradient(from_value=-1.0, from_y=-32, to_value=0.0, to_y=32) + layer_offset_bottom(2)
                 )
             ).elsewhen(y).atleast_but_less(-16.0, 32.0).then(
                 max(

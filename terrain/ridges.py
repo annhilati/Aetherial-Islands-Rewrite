@@ -5,7 +5,7 @@ from .continents import continents_noise
 from .island_layers import layer_noise
 
 ridges_noise = flat_cache(
-    noise(noise=Noise(-8, [1, 2, 1, 0, 0, 0]), xz_scale=1.0, y_scale=0.0)
+    noise(noise=Noise.refer("aetherial_islands:ridges"), xz_scale=1.0, y_scale=0.0)
 )
 
 def _ridge_layer_spline(layer: int):
