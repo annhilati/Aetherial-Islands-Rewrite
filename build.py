@@ -28,11 +28,11 @@ if __name__ == "__main__":
     #     "aetherial_islands:ridges": rhombus.Noise(-8, [1, 2, 1, 0, 0, 0]),
     # }
     
-    # rhombus.preview.start(Path.cwd(), *((id, density) for id, density in (entry_points | patched_noises).items()))
+    rhombus.preview.start(Path.cwd(), *((id, density) for id, density in entry_points.items()))
 
-    dp = beet.DataPack(path="Aetherial_Islands", extend_namespace=[
-        beet.contrib.worldgen.WorldgenDensityFunction,
-        beet.contrib.worldgen.WorldgenNoise
-    ])
+    # dp = beet.DataPack(path="Aetherial_Islands", extend_namespace=[
+    #     beet.contrib.worldgen.WorldgenDensityFunction,
+    #     beet.contrib.worldgen.WorldgenNoise
+    # ])
 
-    rhombus.preview.start(Path.cwd(), *rhombus.preview.densities_from_datapack(dp))
+    # rhombus.preview.start(Path.cwd(), *rhombus.preview.densities_from_datapack(dp))
