@@ -22,4 +22,4 @@ if __name__ == "__main__":
     
     from pathlib import Path
     
-    rhombus.preview.start(Path.cwd(), *((id, density) for id, density in entry_points.items()))
+    rhombus.preview.start(*((id, density) for id, density in entry_points.items()))
