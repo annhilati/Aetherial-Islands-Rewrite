@@ -16,10 +16,12 @@ def beet_default(ctx: beet.Context):
     
     for id, density in entry_points.items():
         density.inject(ctx.data, id)
-    ...
+        
+    ctx.data["minecraft:badlands_pillar"] = rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict())
     
 if __name__ == "__main__":
-    
-    from pathlib import Path
-    
-    rhombus.preview.start(*((id, density) for id, density in entry_points.items()))
+       
+    rhombus.preview.serve(
+        *((id, density) for id, density in entry_points.items()),
+        ("minecraft:badlands_pillar", rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict()))
+    )
