@@ -1,7 +1,6 @@
 from rhombus import *
 
-islands_noise = Noise(-8, [1, 1, 2, 0, -2, 1, 0])
-islands_noise.reference = "aetherial_islands:islands" # to ensure fine tuning
+islands_noise = "aetherial_islands:islands" @ Noise(-8, [1, 1, 2, 0, -2, 1, 0])
 
 def layer_noise(layer: int):
     

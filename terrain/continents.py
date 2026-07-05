@@ -4,8 +4,7 @@ from rhombus.macros.math import max, min
 
 from .island_layers import layer_noise
 
-continentalness = Noise(-9, [1.975, 0, 0.25])
-continentalness.reference = "aetherial_islands:continentalness" # to ensure fine tuning
+continentalness = "aetherial_islands:continentalness" @ Noise(-9, [1.975, 0, 0.25])
 
 continents_noise = cache_once(flat_cache(noise(noise=continentalness, xz_scale=1.0, y_scale=0.0)))
 

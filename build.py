@@ -15,7 +15,7 @@ entry_points: dict[str, rhombus.Density] = {
 def beet_default(ctx: beet.Context):
     
     for id, density in entry_points.items():
-        density.inject(ctx.data, id)
+        density.implement(ctx.data, id)
         
     ctx.data["minecraft:badlands_pillar"] = rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict())
     

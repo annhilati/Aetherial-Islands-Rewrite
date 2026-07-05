@@ -4,8 +4,7 @@ from rhombus.macros.conditional import when
 from .continents import continents_noise
 from .island_layers import layer_noise
 
-ridges = Noise(-8, [1, 2, 1, 0, 0, 0])
-ridges.reference = "aetherial_islands:ridges" # to ensure fine tuning
+ridges = "aetherial_islands:ridges" @ Noise(-8, [1, 2, 1, 0, 0, 0])
 
 ridges_noise = flat_cache(
     noise(noise=ridges, xz_scale=1.0, y_scale=0.0)
