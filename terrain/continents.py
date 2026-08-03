@@ -1,6 +1,4 @@
 from rhombus import *
-from rhombus.macros.conditional import when
-from rhombus.macros.math import max, min
 
 from .island_layers import layer_noise
 

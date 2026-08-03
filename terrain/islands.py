@@ -1,7 +1,4 @@
 from rhombus import *
-from rhombus.macros.conditional import when
-from rhombus.macros.math import max, min
-
 
 from .continents import continents_noise
 from .island_layers import layer_depth_bottom, layer_depth_top

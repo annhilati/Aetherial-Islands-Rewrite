@@ -1,6 +1,4 @@
 from rhombus import *
-from rhombus.macros.conditional import when
-from rhombus.macros.math import max, min
 
 from .continents import continents_oceanic_terrain_limiter, continents_noise, continents_no_mushroom, continents_mushroom_islands_allowed
 from .islands import islands_oceanic_FINAL

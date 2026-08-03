@@ -1,8 +1,8 @@
-import beet, rhombus, beet.contrib.worldgen
+import beet, rhombus, rhombus.core, beet.contrib.worldgen
 
 from terrain.noise_router import FINAL_DESTINY, RIDGES, EROSION, TEMPERATURE, VEGETATION, CONTINENTS_3D, DEPTH
 
-entry_points: dict[str, rhombus.Density] = {
+density_functions: dict[str, rhombus.Density] = {
     "aetherial_islands:terrain/final":  FINAL_DESTINY,
     "aetherial_islands:temperature":    TEMPERATURE,
     "aetherial_islands:vegetation":     VEGETATION,
@@ -12,16 +12,21 @@ entry_points: dict[str, rhombus.Density] = {
     "aetherial_islands:ridges/final":   RIDGES,
 }
 
+resources: dict[str, rhombus.core.DatapackResource] = {
+    "minecraft:badlands_pillar": rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict())
+}
+
 def beet_default(ctx: beet.Context):
     
-    for id, density in entry_points.items():
+    for id, density in density_functions.items():
         density.implement(ctx.data, id)
-        
-    ctx.data["minecraft:badlands_pillar"] = rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict())
-    
+
+    for id, resource in resources.items():
+        ctx.data[id] = resource.fileclass(resource.as_dict())
+            
 if __name__ == "__main__":
        
     rhombus.preview.serve(
-        *((id, density) for id, density in entry_points.items()),
-        ("minecraft:badlands_pillar", rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict()))
+        *((id, density) for id, density in density_functions.items()),
+        *((id, resource) for id, resource in resources.items()),
     )

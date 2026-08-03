@@ -1,5 +1,4 @@
 from rhombus import *
-from rhombus.macros.conditional import when
 
 from .continents import continents_noise
 from .island_layers import layer_noise
