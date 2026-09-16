@@ -1,4 +1,7 @@
-# Aetherial Islands
+<h6>See the original at <a href="https://github.com/klinbee/Aetherial-Islands">klinbee/Aetherial-Islands</a></h6>
+<a href="https://github.com/annhilati/rhombus"><img align="right" src="https://raw.githubusercontent.com/annhilati/rhombus/main/docs/images/badge-cozy.svg"/></a>
+
+# Aetherial Islands (Rhombus Rewrite)
 This world generation data pack seeks to redefine the standards for floating island generation. 
 The typical floating island generation tends to be large fragmented land masses. Not to mention they don't have hills, rivers, or oceans. But this one does by rethinking 3d noise.
 
