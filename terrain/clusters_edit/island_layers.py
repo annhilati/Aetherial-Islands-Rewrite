@@ -8,8 +8,8 @@ def layer_noise(namespace: str, layer: int):
     magic = 4000 * ((-1)**layer) * (layer // 2)
     islands_noise = Noise.refer(f"{namespace}:islands")
     
-    return cache_once(flat_cache(
-        reducer + shifted_noise(
+    return caching.cache(caching.flat_cache(
+        reducer + noise(
             noise=islands_noise,
             shift_x=magic,
             shift_y=magic,

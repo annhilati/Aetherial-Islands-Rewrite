@@ -1,6 +1,9 @@
-import beet, rhombus, rhombus.core, beet.contrib.worldgen
+import beet, rhombus, beet.contrib.worldgen
+from rhombus.std.builtin import DatapackResourceConfig
 
 from terrain.noise_router import FINAL_DESTINY, RIDGES, EROSION, TEMPERATURE, VEGETATION, CONTINENTS_3D, DEPTH
+
+rhombus.rho.datapack_version = 80
 
 density_functions: dict[str, rhombus.Density] = {
     "aetherial_islands:terrain/final":  FINAL_DESTINY,
@@ -12,17 +15,19 @@ density_functions: dict[str, rhombus.Density] = {
     "aetherial_islands:ridges/final":   RIDGES,
 }
 
-resources: dict[str, rhombus.core.DatapackResource] = {
-    "minecraft:badlands_pillar": rhombus.Noise.fileclass(rhombus.Noise(0, [0]).as_dict())
+resources: dict[str, DatapackResourceConfig] = {
+    "minecraft:badlands_pillar": rhombus.Noise(0, [0]).named("minecraft:badlands_pillar")
 }
 
 def beet_default(ctx: beet.Context):
+    dp = ctx.data
     
     for id, density in density_functions.items():
-        density.implement(ctx.data, id)
+        density.implement(dp, id)
 
     for id, resource in resources.items():
-        ctx.data[id] = resource.fileclass(resource.as_dict())
+        resource.implement(dp, id)
+            
             
 if __name__ == "__main__":
        

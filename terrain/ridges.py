@@ -3,15 +3,15 @@ from rhombus import *
 from .continents import continents_noise
 from .island_layers import layer_noise
 
-ridges = "aetherial_islands:ridges" @ Noise(-8, [1, 2, 1, 0, 0, 0])
+ridges = Noise(-8, [1, 2, 1, 0, 0, 0]).named("aetherial_islands:ridges")
 
-ridges_noise = flat_cache(
+ridges_noise = caching.flat_cache(
     noise(noise=ridges, xz_scale=1.0, y_scale=0.0)
 )
 
 def _ridge_layer_spline(layer: int):
     return spline(
-        coordinate=layer_noise(layer),
+        input=layer_noise(layer),
         points=[
             (0, 0.0, 0),
             (0.125, 0.0, 0),
@@ -20,7 +20,7 @@ def _ridge_layer_spline(layer: int):
     )
 
 ridges_levels = spline(
-    coordinate=coords.y(),
+    input=coords.y(),
     points=[
         point for layer, y_start in enumerate([-8, 40, 88, 136, 184], 1)
         for point in [
@@ -32,9 +32,9 @@ ridges_levels = spline(
     ]
 )
 
-ridges_no_rivers = flat_cache(cache_2d(
+ridges_no_rivers = caching.flat_cache(caching.cache_2d(
     spline(
-        coordinate=ridges_noise,
+        input=ridges_noise,
         points=[
             (-1.0,   -1.0,   1.0),
             (-0.105, -0.105, 0.0),
@@ -44,9 +44,9 @@ ridges_no_rivers = flat_cache(cache_2d(
     )
 ))
 
-ridges_FINAL = cache_once(
-    when(continents_noise).atleast_but_less(-0.565, 10.0).then(
-        when(ridges_levels).atleast_but_less(0.0, 1.0).then(
+ridges_FINAL = caching.cache(
+    conditional.when(continents_noise).atleast_but_less(-0.565, 10.0).then(
+        conditional.when(ridges_levels).atleast_but_less(0.0, 1.0).then(
             ridges_no_rivers
         ).otherwise(
             ridges_noise

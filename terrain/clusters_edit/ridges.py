@@ -3,7 +3,7 @@ from typing import List, Tuple
 
 def _ridge_layer_spline(namespace: str, layer: int, cutoff: float):
     return spline(
-        coordinate=Density.refer(f"{namespace}:islands/layer{layer}/noise"),
+        coordinate=Density(f"{namespace}:islands/layer{layer}/noise"),
         points=[
             (0, 0.0, 0),
             (cutoff, 0.0, 0),
@@ -12,7 +12,7 @@ def _ridge_layer_spline(namespace: str, layer: int, cutoff: float):
     )
 
 def ridges_levels(namespace: str, y_starts: List[int], cutoff: float, reducer_range: Tuple[float, float]):
-    y_coord = Density.refer(f"{namespace}:y")
+    y_coord = Density(f"{namespace}:y")
     
     points = []
     for layer, y_start in enumerate(y_starts, 1):
@@ -31,7 +31,7 @@ def ridges_levels(namespace: str, y_starts: List[int], cutoff: float, reducer_ra
     reducer_start, reducer_end = reducer_range
     
     return spline(
-        coordinate=Density.refer("skylands_reducer:noise"),
+        coordinate=Density("skylands_reducer:noise"),
         points=[
             (reducer_start, 0.0, 0),
             (reducer_end, levels_spline, 0)

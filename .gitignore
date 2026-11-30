@@ -1,6 +1,9 @@
-.vscode/
-build/
-__pycache__
-.beet_cache
-
+# Development
 test*
+.vscode/
+__pycache__
+spyglass.json
+
+# Build
+build/
+.beet_cache

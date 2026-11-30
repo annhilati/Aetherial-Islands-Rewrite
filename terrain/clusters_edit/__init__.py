@@ -1,4 +1,3 @@
-from .y import y
 from .reducer import reducer, reducer_noise_param, reducer_noise
 from .island_layers import layer_noise, get_islands_noise
 from .ridges import ridges_levels
@@ -39,7 +38,7 @@ noises = {
 }
 
 for ns, config in CONFIGS.items():
-    density_functions[f"{ns}:y"] = y
+    density_functions[f"{ns}:y"] = y()
     
     noises[f"{ns}:islands"] = get_islands_noise(ns)
     

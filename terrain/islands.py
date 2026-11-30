@@ -6,7 +6,7 @@ from .island_layers import layer_depth_bottom, layer_depth_top
 y = coords.y()
 
 oceanic_offset = spline(
-    coordinate=continents_noise,
+    input=continents_noise,
     points=[
         (-1.8,    0.9875, 0),
         (-1.1,    0.75,   0),
@@ -21,13 +21,13 @@ oceanic_offset = spline(
 )
 
 islands_oceanic_FINAL = (
-    when(y).atleast_but_less(0.0, 64.0).then(
-        y_clamped_gradient(from_y=0, to_y=64, from_value=-1.0, to_value=0.0) + oceanic_offset)
+    conditional.when(y).atleast_but_less(0.0, 64.0).then(
+        gradient("y", tiling="clamp_to_edge", from_coordinate=0, to_coordinate=64, from_value=-1.0, to_value=0.0) + oceanic_offset)
     .otherwise(-0.01)
 )
 
-islands_FINAL = cache_once(
-    when(y).atleast_but_less(-64.0, 0.0).then(
+islands_FINAL = caching.cache(
+    conditional.when(y).atleast_but_less(-64.0, 0.0).then(
         max(
             layer_depth_bottom(1),
             layer_depth_bottom(2)
